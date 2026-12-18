@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yasvanth M | AI & ML Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050505; --panel:#0b0708; --red:#d3141c; --deep:#6b0a12;
+  --text:#ffffff; --muted:#8b8b8b; --line:#2a1214;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Montserrat',sans-serif;line-height:1.5;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+.red{color:var(--red)}
+.small{font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.top b{color:var(--red);font-size:12px;letter-spacing:.16em;display:block}
+.top span{color:var(--muted);font-size:11px;letter-spacing:.12em}
+.top .open{font-size:11px;letter-spacing:.14em}
+.top .open i{color:var(--red);font-style:normal;margin-left:12px}
+
+/* hero */
+.hero{position:relative;min-height:640px;overflow:hidden;border-bottom:1px solid var(--line)}
+.big{position:absolute;left:50%;top:50%;transform:translate(-50%,-62%);font-size:clamp(90px,17vw,230px);font-weight:900;
+  letter-spacing:-.02em;white-space:nowrap;line-height:1;
+  background:linear-gradient(180deg,#8a0c16 0%,#2a0508 90%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+.hero .wrap{position:relative;min-height:640px}
+.intro{position:absolute;left:40px;top:150px;max-width:300px;z-index:3}
+.intro .hi{font-family:'Playfair Display',serif;font-style:italic;font-size:26px;margin-bottom:6px}
+.intro h1{font-size:clamp(42px,5vw,58px);font-weight:800;line-height:1.1;letter-spacing:.01em}
+.intro h2{color:var(--red);font-size:15px;font-weight:700;letter-spacing:.1em;margin:26px 0 14px;line-height:1.5}
+.intro p{color:var(--muted);font-size:12.5px;line-height:1.8}
+.loc{position:absolute;left:40px;bottom:28px;display:flex;align-items:center;gap:10px;color:var(--muted);font-size:10.5px;letter-spacing:.12em;z-index:3}
+.loc::before{content:"";width:12px;height:12px;border:1px solid var(--red);border-radius:50%}
+.photo{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:420px;width:auto;max-width:none;z-index:2;
+  margin-left:-40px;filter:drop-shadow(0 0 40px rgba(211,20,28,.15))}
+.tagline{position:absolute;right:140px;top:300px;display:flex;gap:12px;align-items:center;font-size:11px;color:#ddd;max-width:200px;z-index:3}
+.tagline::before{content:"✦";flex:none;width:26px;height:26px;border:1px solid var(--red);border-radius:50%;display:grid;place-items:center;color:var(--red);font-size:10px}
+.stats{position:absolute;right:40px;bottom:20px;width:210px;z-index:3}
+.stats div{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.stats div:last-child{border:0}
+.stats strong{color:var(--red);font-size:34px;font-weight:800;line-height:1}
+.stats span{font-size:9.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+
+/* projects */
+.projects{padding:36px 0 30px;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;align-items:center;gap:20px;margin-bottom:22px}
+.sec-head h3{font-size:19px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.sec-head hr{flex:1;border:0;border-top:1px solid var(--line)}
+.sec-head a{font-size:10.5px;letter-spacing:.1em;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.pcard{background:var(--panel);border:1px solid var(--line);border-radius:6px;height:180px;position:relative;overflow:hidden;padding:22px 26px}
+.pcard .dots{position:absolute;top:8px;left:12px;display:flex;gap:5px}
+.pcard .dots i{width:6px;height:6px;border-radius:50%;background:#777}
+.cart h4,.safe h4{font-size:30px;font-weight:800;line-height:1;letter-spacing:.02em}
+.cart h4{margin-top:14px}
+.cart p{font-size:9.5px;letter-spacing:.12em;color:var(--muted);margin:14px 0}
+.cart .btn{display:inline-block;border:1px solid #fff;border-radius:3px;padding:7px 14px;font-size:9px;font-weight:700;letter-spacing:.12em}
+.cart svg{position:absolute;right:30px;top:30px;width:170px}
+.cart .live{position:absolute;right:20px;bottom:14px;font-size:9.5px;letter-spacing:.12em;color:var(--muted)}
+.safe{display:flex;gap:26px;align-items:center}
+.device{flex:none;width:170px;height:140px;border:1px solid var(--red);border-radius:8px;padding:14px;background:#12080a;text-align:center}
+.device .knobs{display:flex;justify-content:space-around;margin-bottom:8px}
+.device .knobs i{width:22px;height:22px;border-radius:50%;border:2px solid var(--red);box-shadow:inset 0 0 0 4px #5a0b11}
+.device small{display:block;font-size:7.5px;letter-spacing:.14em;color:#aaa;margin-bottom:8px}
+.device .gas{border:1px solid var(--red);border-radius:4px;padding:6px 10px;font-size:11px;font-weight:700;color:var(--red);display:flex;justify-content:space-between;align-items:center}
+.device .gas::after{content:"";width:7px;height:7px;border-radius:50%;background:#22c55e}
+.safe h4 span{display:block;color:var(--red)}
+.safe p{font-size:11px;color:var(--muted);margin:12px 0;line-height:1.6}
+.safe .tags{font-size:9px;letter-spacing:.14em;color:#aaa;margin-top:18px}
+.plabel{display:flex;align-items:center;gap:12px;margin-top:14px}
+.plabel .n{color:var(--red);font-size:30px;font-weight:700}
+.plabel b{display:block;font-size:11.5px;letter-spacing:.06em}
+.plabel small{color:var(--muted);font-size:9px;letter-spacing:.12em}
+.plabel .arrow{margin-left:auto;font-size:26px;color:#ddd;font-weight:300}
+
+/* education / process / quote */
+.trio{display:grid;grid-template-columns:1fr 1.05fr 1fr;border-bottom:1px solid var(--line)}
+.trio>div{padding:34px 40px}
+.trio h3{font-size:16px;font-weight:700;letter-spacing:.04em;margin-bottom:26px}
+.trio h5{color:var(--red);font-size:11px;letter-spacing:.14em;margin-bottom:14px}
+.edu{border-right:1px solid var(--line)}
+.edu .deg{display:flex;justify-content:space-between;gap:12px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.edu .deg b{font-size:12px;line-height:1.5;display:block}
+.edu .deg small{color:var(--muted);font-size:11px}
+.edu .deg span{color:var(--red);font-size:11px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{border:1px solid var(--red);border-radius:5px;padding:6px 12px;font-size:9.5px;font-weight:700;letter-spacing:.1em}
+.steps{list-style:none;position:relative}
+.steps li{display:grid;grid-template-columns:34px 44px 1fr;gap:12px;align-items:center;margin-bottom:12px;position:relative}
+.steps li::before{content:"";position:absolute;left:62px;top:44px;height:calc(100% - 32px);border-left:1px solid var(--red);opacity:.5}
+.steps li:last-child::before{display:none}
+.steps .num{color:var(--red);font-size:12px;font-weight:700}
+.steps .ic{width:36px;height:36px;border:1px solid var(--red);border-radius:50%;display:grid;place-items:center;color:var(--red);font-size:12px;background:var(--bg);z-index:1}
+.steps b{display:block;color:var(--red);font-size:10.5px;letter-spacing:.12em}
+.steps p{font-size:9.5px;color:var(--muted);line-height:1.5}
+.quote{background:var(--deep);display:flex;flex-direction:column;justify-content:space-between}
+.quote .mark{color:var(--red);font-size:60px;line-height:.6;font-weight:900;filter:brightness(1.5)}
+.quote p{font-size:19px;line-height:1.5;margin:18px 0 26px}
+.quote .sig{font-family:'Playfair Display',serif;font-style:italic;font-size:28px}
+.quote small{font-size:9.5px;font-weight:700;letter-spacing:.12em;line-height:1.7;display:block;margin-top:34px}
+
+/* certifications */
+.certs{padding:36px 0 34px;border-bottom:1px solid var(--line)}
+.sec-head .count{font-size:10.5px;letter-spacing:.1em;white-space:nowrap;color:var(--muted)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.ccard{display:flex;flex-direction:column;justify-content:flex-start;align-self:start;width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.cthumb{background:var(--panel);border:1px solid var(--line);border-radius:6px;aspect-ratio:4/3;display:grid;place-items:center;padding:8px;position:relative;overflow:hidden;transition:border-color .25s,box-shadow .25s}
+.cthumb img{max-width:100%;max-height:100%;border-radius:3px;display:block}
+.cthumb::after{content:"VIEW ⟶";position:absolute;right:10px;bottom:10px;background:var(--bg);border:1px solid var(--red);border-radius:3px;padding:4px 9px;font-size:9px;font-weight:700;letter-spacing:.12em;opacity:0;transform:translateY(4px);transition:.25s}
+.ccard:hover .cthumb,.ccard:focus-visible .cthumb{border-color:var(--red);box-shadow:0 0 30px rgba(211,20,28,.18)}
+.ccard:hover .cthumb::after,.ccard:focus-visible .cthumb::after{opacity:1;transform:none}
+.ccard:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:6px}
+.ccard .plabel .n{font-size:26px}
+.ccard .plabel b{line-height:1.4}
+.ccard .plabel small{display:block;line-height:1.5;margin-top:2px}
+dialog.viewer{background:transparent;border:0;max-width:min(94vw,1100px);max-height:92vh;margin:auto;overflow:visible}
+dialog.viewer::backdrop{background:rgba(5,5,5,.92)}
+.viewer img{display:block;max-width:100%;max-height:84vh;margin:0 auto;border:1px solid var(--red);border-radius:6px}
+.viewer p{text-align:center;color:var(--muted);font-size:10.5px;letter-spacing:.14em;margin-top:14px;text-transform:uppercase}
+.viewer button{position:absolute;top:-14px;right:-6px;width:36px;height:36px;border-radius:50%;border:1px solid var(--red);background:var(--bg);color:var(--red);font-size:16px;cursor:pointer}
+.viewer button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:30px;padding:46px 0 24px;align-items:start}
+.contact h2{font-size:clamp(28px,3.2vw,38px);font-weight:800;line-height:1.15}
+.contact h2 i{color:var(--red);font-style:normal;font-size:.5em;vertical-align:super}
+.contact .lead{color:var(--muted);font-size:12px;line-height:1.8;margin:18px 0 28px;max-width:290px}
+.cta{display:flex;align-items:center;gap:14px;color:var(--red);font-size:10px;font-weight:700;letter-spacing:.14em}
+.cta::before{content:"→";width:36px;height:36px;border:1px solid var(--red);border-radius:50%;display:grid;place-items:center;font-size:15px}
+.info{list-style:none}
+.info li{display:flex;align-items:center;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.info li:first-child{padding-top:0}
+.info .ic{flex:none;width:34px;height:34px;border:1px solid var(--red);border-radius:50%;display:grid;place-items:center;color:var(--red);font-size:12px}
+.laptop{border:6px solid #1b1b1b;border-radius:10px;background:#050505;padding:24px;box-shadow:0 20px 30px rgba(0,0,0,.6)}
+.laptop b{display:block;font-size:19px;font-weight:800;line-height:1.2}
+.laptop b span{color:var(--red);display:block}
+.laptop small{display:block;margin-top:8px;font-size:8.5px;letter-spacing:.14em;color:var(--muted)}
+.laptop .shape{margin:6px 0 0 auto;width:78px;height:62px;background:linear-gradient(135deg,var(--red) 60%,var(--deep) 60%)}
+footer{text-align:center;color:var(--muted);font-size:9.5px;letter-spacing:.16em;padding:10px 0 26px}
+
+/* responsive */
+@media(max-width:980px){
+  .hero,.hero .wrap{min-height:auto}
+  .hero .wrap{display:flex;flex-direction:column;align-items:center;padding-bottom:0}
+  .big{top:90px;transform:translate(-50%,0)}
+  .intro,.loc,.stats,.tagline,.photo{position:static;margin:0}
+  .intro{margin-top:110px;max-width:none;width:100%}
+  .photo{height:360px;margin-top:10px}
+  .tagline{display:none}
+  .stats{width:100%;display:flex;gap:10px;margin:10px 0 24px}
+  .stats div{flex:1;flex-direction:column;align-items:flex-start;gap:4px;border:0}
+  .loc{margin:22px 0 0;align-self:flex-start}
+  .grid4{grid-template-columns:1fr 1fr}
+  .grid2,.trio,.contact{grid-template-columns:1fr}
+  .edu{border-right:0;border-bottom:1px solid var(--line)}
+  .pcard.safe{height:auto;flex-direction:column;align-items:flex-start}
+}
+@media(max-width:560px){
+  .wrap{padding:0 20px}.trio>div{padding:28px 20px}
+  .top span{display:none}.cart svg{width:110px}
+  .grid4{grid-template-columns:1fr}
+  .sec-head .count{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+  .big{animation:rise 1.2s ease-out both}
+  @keyframes rise{from{opacity:0;letter-spacing:.08em}to{opacity:1}}
+}
+a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="wrap">
+  <header class="top">
+    <div><b>AI & ML STUDENT</b><span>EMBEDDED · WEB · PROMPT ENGINEER</span></div>
+    <div class="open">OPEN TO OPPORTUNITIES <i>✦</i></div>
+  </header>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="big" aria-hidden="true">PORTFOLIO</div>
+  <div class="wrap">
+    <div class="intro">
+      <div class="hi">Hello, I'm</div>
+      <h1>YASVANTH<br>M</h1>
+      <h2>AI & ML ENGINEER<br>IN THE MAKING</h2>
+      <p>I build smart, practical tech — from IoT sensing systems to clean web apps — blending code, electronics and design. Passionate about AI, embedded systems and ideas that solve real problems.</p>
+    </div>
+
+    <!-- Put your transparent-background photo next to this file and name it photo.png -->
+    <img class="photo" src="5acd27f9-96e0-4e66-90d6-9032cde87f29.png" alt="Portrait of Yasvanth M">
+
+    <div class="tagline">Turning ideas into smart, working systems.</div>
+    <div class="loc">COIMBATORE, TAMIL NADU</div>
+
+    <div class="stats">
+      <div><strong>2026-30</strong><span>B.Tech Batch</span></div>
+      <div><strong>2</strong><span>Projects Built</span></div>
+      <div><strong>7</strong><span>Core Skills</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="wrap">
+    <div class="sec-head"><h3>SELECTED PROJECTS</h3><hr><a href="#projects">VIEW ALL PROJECTS ⟶</a></div>
+    <div class="grid2">
+      <div>
+        <div class="pcard cart">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <h4>SMART<br><span class="red">CART</span></h4>
+          <p>SHOP FASTER. CHECK OUT SMARTER.</p>
+          <a class="btn" href="#">START SHOPPING</a>
+          <svg viewBox="0 0 170 120" fill="none" stroke="#d3141c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+            <path d="M2 8h20l14 62h86l12-46H30"/>
+            <rect x="52" y="46" width="14" height="20" fill="#6b0a12" stroke="none"/>
+            <rect x="78" y="32" width="14" height="34" fill="#ff4d4d" stroke="none"/>
+            <rect x="104" y="50" width="14" height="16" fill="#6b0a12" stroke="none"/>
+            <circle cx="52" cy="100" r="8" fill="#fff" stroke="none"/><circle cx="112" cy="100" r="8" fill="#fff" stroke="none"/>
+          </svg>
+          <div class="live">LIVE TOTAL &nbsp; ₹ 1,249</div>
+        </div>
+        <div class="plabel"><span class="n">01</span><div><b>SMART SHOPPING CART</b><small>WEBSITE · HTML / CSS / JS</small></div><span class="arrow">⟶</span></div>
+      </div>
+
+      <div>
+        <div class="pcard safe">
+          <div class="device">
+            <div class="knobs"><i></i><i></i><i></i></div>
+            <small>MQ-2 &nbsp; MQ-135 &nbsp; TEMP</small>
+            <div class="gas">GAS &nbsp;048 ppm</div>
+          </div>
+          <div>
+            <h4>SAFE<span>ZONE</span></h4>
+            <p>Multi-sensor monitoring with live alerts for semiconductor cleanrooms.</p>
+            <div class="tags">ARDUINO · IoT · SENSORS</div>
+          </div>
+        </div>
+        <div class="plabel"><span class="n">02</span><div><b>SMART MULTI SENSOR GAS DETECTOR</b><small>FOR SEMICONDUCTOR ROOMS</small></div><span class="arrow">⟶</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION / PROCESS / QUOTE -->
+<div class="wrap" style="padding:0">
+<section class="trio">
+  <div class="edu">
+    <h3>EDUCATION & SKILLS</h3>
+    <h5>EDUCATION</h5>
+    <div class="deg">
+      <div><b>B.Tech in Artificial Intelligence & Machine Learning</b><small>Karunya, Coimbatore</small></div>
+      <span>2026 – 30</span>
+    </div>
+    <h5>SKILLS</h5>
+    <div class="chips">
+      <span>C</span><span>PYTHON</span><span>HTML / CSS</span><span>JAVASCRIPT</span>
+      <span>ARDUINO IDE</span><span>POSTER EDITING</span><span>PROMPT ENGINEERING</span>
+    </div>
+  </div>
+
+  <div>
+    <h3>WORK PROCESS</h3>
+    <ol class="steps">
+      <li><span class="num">01</span><span class="ic">⌕</span><div><b>DISCOVER</b><p>Understanding the problem, users and requirements.</p></div></li>
+      <li><span class="num">02</span><span class="ic">✧</span><div><b>IDEATE</b><p>Planning circuits, flows and the right concept.</p></div></li>
+      <li><span class="num">03</span><span class="ic">✎</span><div><b>DESIGN</b><p>Crafting clear UI and sensor layouts that work.</p></div></li>
+      <li><span class="num">04</span><span class="ic">&lt;/&gt;</span><div><b>DEVELOP</b><p>Coding firmware and web apps — fast, reliable.</p></div></li>
+      <li><span class="num">05</span><span class="ic">➤</span><div><b>DELIVER</b><p>Testing, refining and demoing with confidence.</p></div></li>
+    </ol>
+  </div>
+
+  <div class="quote">
+    <div>
+      <div class="mark">“</div>
+      <p>Good technology is not just what it does, but how it helps.</p>
+      <div class="sig">Yasvanth</div>
+    </div>
+    <small>LET'S BUILD<br>SOMETHING GREAT<br>TOGETHER.</small>
+  </div>
+</section>
+</div>
+
+<!-- CERTIFICATIONS -->
+<section class="certs" id="certificates">
+  <div class="wrap">
+    <div class="sec-head"><h3>CERTIFICATIONS</h3><hr><span class="count">04 CREDENTIALS</span></div>
+    <div class="grid4">
+      <button class="ccard" type="button" data-full="certificates/cisco-intro-to-iot.png" data-cap="Introduction to Internet of Things · Cisco Networking Academy">
+        <div class="cthumb"><img src="certificates/cisco-intro-to-iot.png" alt="Cisco Networking Academy certificate: Introduction to Internet of Things" loading="lazy"></div>
+        <div class="plabel"><span class="n">01</span><div><b>INTRODUCTION TO IoT</b><small>CISCO ACADEMY · NOV 2026</small></div></div>
+      </button>
+      <button class="ccard" type="button" data-full="certificates/cisco-intro-to-modern-ai.png" data-cap="Introduction to Modern AI · Cisco Networking Academy">
+        <div class="cthumb"><img src="certificates/cisco-intro-to-modern-ai.png" alt="Cisco Networking Academy certificate: Introduction to Modern AI" loading="lazy"></div>
+        <div class="plabel"><span class="n">02</span><div><b>INTRODUCTION TO MODERN AI</b><small>CISCO ACADEMY · NOV 2026</small></div></div>
+      </button>
+      <button class="ccard" type="button" data-full="certificates/cisco-python-essentials-1.png" data-cap="Python Essentials 1 · Cisco Networking Academy × OpenEDG Python Institute">
+        <div class="cthumb"><img src="certificates/cisco-python-essentials-1.png" alt="Statement of Achievement: Python Essentials 1, Cisco Networking Academy with OpenEDG Python Institute" loading="lazy"></div>
+        <div class="plabel"><span class="n">03</span><div><b>PYTHON ESSENTIALS 1</b><small>CISCO × PYTHON INSTITUTE · NOV 2026</small></div></div>
+      </button>
+      <button class="ccard" type="button" data-full="certificates/hack-the-fork-2026.png" data-cap="Hack the Fork India Edition 2026 · Team CrunchIQ · NIFTEM-K">
+        <div class="cthumb"><img src="certificates/hack-the-fork-2026.png" alt="Certificate of Participation: Hack the Fork India Edition 2026, Team CrunchIQ" loading="lazy"></div>
+        <div class="plabel"><span class="n">04</span><div><b>HACK THE FORK — INDIA 2026</b><small>AI × ALT PROTEINS · NIFTEM-K</small></div></div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<dialog class="viewer" id="viewer" aria-label="Certificate viewer">
+  <button type="button" id="viewerClose" aria-label="Close">✕</button>
+  <img id="viewerImg" src="" alt="">
+  <p id="viewerCap"></p>
+</dialog>
+
+<!-- CONTACT -->
+<div class="wrap">
+  <section class="contact" id="contact">
+    <div>
+      <h2>LET'S WORK<br>TOGETHER <i>✦</i></h2>
+      <p class="lead">I'm open to internships, collaborations and new projects. Let's build something smart that makes a difference.</p>
+      <a class="cta" href="mailto:yasvanthm@karunya.edu.in">OPEN TO OPPORTUNITIES</a>
+    </div>
+
+    <ul class="info">
+      <li><span class="ic">✉</span><a href="mailto:yasvanthm@karunya.edu.in">yasvanthm@karunya.edu.in</a></li>
+      <li><span class="ic">✉</span><a href="mailto:yasvanthchris445@gmail.com">yasvanthchris445@gmail.com</a></li>
+      <li><span class="ic">☎</span><a href="tel:+918122419688">+91 8122419688</a></li>
+      <li><span class="ic">⌖</span>Coimbatore, Tamil Nadu, India</li>
+    </ul>
+
+    <div class="laptop">
+      <b>I BUILD<span>SMART THINGS</span></b>
+      <small>AI · IoT · WEB</small>
+      <div class="shape"></div>
+    </div>
+  </section>
+  <footer>YASVANTH M &nbsp;·&nbsp; B.TECH AI & ML &nbsp;·&nbsp; 2026-30</footer>
+</div>
+
+<script>
+(function(){
+  var d=document.getElementById('viewer');
+  if(!d||!d.showModal)return;
+  var img=document.getElementById('viewerImg'),cap=document.getElementById('viewerCap');
+  document.querySelectorAll('.ccard').forEach(function(c){
+    c.addEventListener('click',function(){
+      img.src=c.dataset.full;img.alt=c.dataset.cap;cap.textContent=c.dataset.cap;d.showModal();
+    });
+  });
+  document.getElementById('viewerClose').addEventListener('click',function(){d.close()});
+  d.addEventListener('click',function(e){if(e.target===d||e.target===img||e.target===cap)d.close()});
+})();
+</script>
+</body>
+</html>
